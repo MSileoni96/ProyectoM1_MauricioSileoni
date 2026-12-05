@@ -40,14 +40,24 @@ function cambioColorHexRgb(color) {
 
 // Genera un color HEX aleatorio
 function coloresHex() {
+  paletaColores = [];
   const caracteres = "0123456789ABCDEF";
-  let colorHex = "#";
 
-  for (let i = 0; i < 6; i++) {
-    let numRandom = numeroAleatorio(0, caracteres.length - 1);
-    colorHex += caracteres[numRandom];
+  for (let i = 0; i < Number(cantidadColumnas.value); i++) {
+
+    let colorHex = "#";
+    for (let i = 0; i < 6; i++) {
+      let numRandom = numeroAleatorio(0, caracteres.length - 1);
+      colorHex += caracteres[numRandom];
+    }
+    paletaColores.push({
+      color: colorHex,
+      nombre: colorHex,
+      luminancia: cambioColorHexRgb(colorHex)
+    })
+
+
   }
-  return colorHex;
 };
 
 // Muestra toast en la pantalla
@@ -92,44 +102,49 @@ function rellenarPaleta() {
   for (let i = 0; i < Number(cantidadColumnas.value); i++) {
     let colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
 
+    let diferenciaTono = "";
+    let diferenciaLuminosidad = "";
+
+    //Calculo primera luminosidad para poder guardar el primer valor
+    let luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
+    let luminosidad = luminosidadNueva;
+
     if (i > 0) {
-      const colorAnterior = paletaColores[i - 1].color;
-
-      const tonoAnterior = Number(colorAnterior.slice(4, -1).split(",")[0]);
-      const luminosidadAnterior = Number(colorAnterior.slice(4, -1).split(",")[2]);
-
-      let tonoNuevo = Number(colorAleatorioHSL.slice(4, -1).split(",")[0]);
-      let luminosidadNueva = Number(colorAleatorioHSL.slice(4, -1).split(",")[2]);
-
-      let diferenciaTono = Math.abs(tonoNuevo - tonoAnterior);
-      let diferenciaLuminosidad = Math.abs(luminosidadNueva - luminosidadAnterior);
-
-      diferenciaTono = Math.min(diferenciaTono, 360 - diferenciaTono);
 
       let intentos = 0;
 
-      while ((diferenciaTono < 30 && diferenciaLuminosidad < 10) && intentos < 100) {
+      while ((diferenciaTono < 40 && diferenciaLuminosidad < 10) && intentos < 100) {
+
         colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
 
-        tonoNuevo = Number(colorAleatorioHSL.slice(4, -1).split(",")[0]);
-        luminosidadNueva = Number(colorAleatorioHSL.slice(4, -1).split(",")[2]);
+        const colorAnterior = paletaColores[i - 1].color;
 
+        //Traigo el color anterior para comparar los tonos con el nuevo
+        let tonoAnterior = Number(colorAnterior.slice(4, -1).split(",")[0]);
+        let luminosidadAnterior = Number(colorAnterior.slice(4, -2).split(",")[2]);
+
+        let tonoNuevo = Number(colorAleatorioHSL.slice(4, -1).split(",")[0]);
+        luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
+
+        //Calcula diferencia real para la comparacion de colores
         diferenciaTono = Math.abs(tonoNuevo - tonoAnterior);
         diferenciaLuminosidad = Math.abs(luminosidadNueva - luminosidadAnterior);
 
         diferenciaTono = Math.min(diferenciaTono, 360 - diferenciaTono);
 
         intentos++;
+
       }
+      luminosidad = luminosidadNueva;
     }
 
     paletaColores.push({
       color: colorAleatorioHSL,
-      formato: "HSL",
-      valor: colorAleatorioHSL.slice(4, -1)
+      luminosidad: luminosidad
     });
   }
 }
+
 
 //Agrega el color de fondo y el texto a cada columna según la paleta generada
 function contenidoColumnas() {
@@ -138,13 +153,39 @@ function contenidoColumnas() {
     const textoColumna = document.getElementsByClassName('texto-columna');
 
     rellenarPaleta();
+
     for (let i = 0; i < paletaColores.length; i++) {
       columna[i].style.backgroundColor = paletaColores[i].color;
       textoColumna[i].textContent = paletaColores[i].color;
 
+      console.log(paletaColores[i].luminosidad);
+
+      //Decide si el texto sera blanco o negro
+      if (paletaColores[i].luminosidad <= 50) {
+        textoColumna[i].style.color = 'white';
+      } else {
+        textoColumna[i].style.color = 'black';
+      }
+    }
+  } else {
+    const textoColumna = document.getElementsByClassName('texto-columna');
+
+    coloresHex();
+
+    for (let i = 0; i < paletaColores.length; i++) {
+
+      columna[i].style.backgroundColor = paletaColores[i].color;
+      textoColumna[i].textContent = paletaColores[i].nombre;
+
+      //Decide si el texto sera blanco o negro
+      if (paletaColores[i].luminancia < 126) {
+        textoColumna[i].style.color = 'white';
+      } else {
+        textoColumna[i].style.color = 'black';
+      }
     }
   }
-}
+};
 // ======================================
 // 4. EVENTOS
 // ======================================
