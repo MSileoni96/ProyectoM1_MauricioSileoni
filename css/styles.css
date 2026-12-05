@@ -8,16 +8,13 @@
   box-sizing: border-box;
 }
 
-
 /* ========================================================================
                          HTML Y BODY
 ======================================================================== */
 
 /* Define la estructura vertical general de la página mediante Flexbox */
-
 body {
   font-family: "Agrave Pro", cursive, sans-serif;
-
   font-style: normal;
   font-size: 1rem;
   line-height: 1.5rem;
@@ -27,12 +24,10 @@ body {
   background-color: var(--color-fondo);
 }
 
-
 /* ========================================================================                         VARIABLES
 ======================================================================== */
 
 /* Centraliza valores reutilizables para mantener consistencia visual */
-
 :root {
   --color-fondo: hsl(340, 45%, 98%);
   --color-header: hsl(340, 65%, 94%);
@@ -46,7 +41,6 @@ body {
   --espacio-sm: 1rem;
 }
 
-
 /* ========================================================================
                          MAIN Y HEADER
 ======================================================================== */
@@ -59,7 +53,6 @@ main {
 }
 
 /* Estructura y presentación del encabezado */
-
 header {
   font-family: "Playwrite FR Trad", cursive;
   font-optical-sizing: auto;
@@ -77,8 +70,6 @@ header h1 {
   color: hsl(207, 70%, 42%);
 }
 
-/* Organiza el logotipo y el título */
-
 .logo-titulo {
   display: flex;
   align-items: center;
@@ -89,13 +80,11 @@ header p {
   color: var(--color-texto);
 }
 
-
 /* ========================================================================
                          MAIN SECTION GENERACIÓN
 ======================================================================== */
 
 /* Organiza los controles de generación y configuración de la paleta */
-
 .generacion {
   display: flex;
   justify-content: center;
@@ -108,7 +97,6 @@ header p {
 }
 
 /* Estilo general del botón GENERAR */
-
 .boton {
   padding: 0.4rem 1rem;
   background-color: var(--color-boton);
@@ -122,14 +110,11 @@ header p {
   transition: 0.2s ease;
 }
 
-/* Efecto visual al pasar el mouse por encima del botón */
-
 .boton:hover {
   transform: translateY(-2px);
 }
 
 /* Estilo de los selectores de cantidad y formato */
-
 .generacion select {
   padding: 0.4rem 0.6rem;
   font-family: "Agrave Pro", cursive, sans-serif;
@@ -145,6 +130,7 @@ header p {
   font-size: 1.2rem;
 }
 
+/* Mensaje toast */
 #toast {
   position: fixed;
   margin-bottom: 5rem;
@@ -162,7 +148,6 @@ header p {
     transform 0.2s ease;
 }
 
-
 #toast.visible {
   opacity: 1;
   transform: translateY(0);
@@ -176,9 +161,7 @@ header p {
   flex: 1;
 }
 
-
 /* Distribuye las columnas de colores dentro del contenedor */
-
 .columnas {
   display: flex;
   min-height: 100px;
@@ -205,12 +188,38 @@ header p {
   margin-bottom: 8rem;
 }
 
+.boton-candado {
+  padding: 0s;
+  background-color: transparent;
+  cursor: pointer;
+  border: 0;
+  position: relative;
+  
+}
+
+.boton-candado svg {
+  width: 40px;
+  height: 40px;
+}
+
+.boton-candado:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #222;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
 
 /* ========================================================================
                          FOOTER
 ======================================================================== */
-
-/* Presentación del pie de página */
 
 footer {
   font-size: 0.8rem;
@@ -221,13 +230,11 @@ footer {
   font-weight: bold;
 }
 
-
 /* ========================================================================
                          MEDIA QUERIES
 ======================================================================== */
 
 /* Adaptación del diseño para tablets y pantallas medianas */
-
 @media (max-width: 768px) {
   .columnas {
     flex-wrap: wrap;
@@ -265,7 +272,6 @@ footer {
 }
 
 /* Adaptación del diseño para teléfonos y pantallas pequeñas */
-
 @media (max-width: 480px) {
   .columnas {
     flex: 50% 50%;

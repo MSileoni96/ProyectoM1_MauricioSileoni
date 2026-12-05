@@ -1,19 +1,19 @@
-
 // ======================================
-// 1. SELECCIÓN DE ELEMENTOS HTML
+//  SELECCIÓN DE ELEMENTOS HTML
 // ======================================
-
-let paletaColores = [];
 let tiempo = null;
+let paletaColores = [];
+let columnasBloqueadas = [];
 const botonGenerar = document.getElementById('boton-generar');
 const toast = document.getElementById('toast');
 const tamanoColumna = document.getElementById('tamano-columnas');
 const cantidadColumnas = document.getElementById('cantidad');
 const formatoColor = document.getElementById('formato');
 const columna = document.getElementsByClassName('columna');
+const botonCandado = document.getElementsByClassName('boton-candado');
 
 // ======================================
-// 2. FUNCIONES AUXILIARES
+//  FUNCIONES AUXILIARES
 // ======================================
 
 // Genera un número aleatorio entre un rango de valores
@@ -33,30 +33,29 @@ function cambioColorHexRgb(color) {
   return (arrayRgb[0] * 0.2126) + (arrayRgb[1] * 0.7152) + (arrayRgb[2] * 0.0722);
 };
 
-
 // ======================================
-// 3. FUNCIONES PRINCIPALES
+//  FUNCIONES PRINCIPALES
 // ======================================
 
 // Genera un color HEX aleatorio
 function coloresHex() {
-  paletaColores = [];
+
   const caracteres = "0123456789ABCDEF";
 
   for (let i = 0; i < Number(cantidadColumnas.value); i++) {
-
     let colorHex = "#";
-    for (let i = 0; i < 6; i++) {
-      let numRandom = numeroAleatorio(0, caracteres.length - 1);
-      colorHex += caracteres[numRandom];
+
+    if (botonCandado[i].dataset.block === 'false') {
+      for (let i = 0; i < 6; i++) {
+        let numRandom = numeroAleatorio(0, caracteres.length - 1);
+        colorHex += caracteres[numRandom];
+      }
+      paletaColores[i] = {
+        color: colorHex,
+        nombre: colorHex,
+        luminancia: cambioColorHexRgb(colorHex)
+      };
     }
-    paletaColores.push({
-      color: colorHex,
-      nombre: colorHex,
-      luminancia: cambioColorHexRgb(colorHex)
-    })
-
-
   }
 };
 
@@ -76,9 +75,8 @@ function mostrarToast(mensaje) {
 
 // Crea columnas según la cantidad seleccionada por el usuario
 function crearColumnas(tamano) {
-  console.log(tamanoColumna);
-  tamanoColumna.innerHTML = "";
 
+  tamanoColumna.innerHTML = "";
 
   for (let i = 0; i < tamano; i++) {
 
@@ -89,62 +87,84 @@ function crearColumnas(tamano) {
     const textoColumna = document.createElement('div');
     textoColumna.classList.add('texto-columna');
 
+    const candado = document.createElement('button');
+    candado.classList.add('boton-candado');
+    candado.dataset.block = 'false';
+    candado.dataset.tooltip = "Bloquear esta columna";
 
     columna.appendChild(textoColumna);
-  }
+    columna.appendChild(candado);
 
+    //Agrega los candados al crear las columnas
+    botonCandado[i].innerHTML = candadoAbierto;
+
+    botonCandado[i].addEventListener('click', () => {
+      if (botonCandado[i].dataset.block === 'false') {
+        botonCandado[i].innerHTML = candadoCerrado;
+        botonCandado[i].dataset.block = 'true';
+        botonCandado[i].dataset.tooltip = "Desbloquear esta columna";
+      } else {
+        botonCandado[i].innerHTML = candadoAbierto;
+        botonCandado[i].dataset.block = 'false';
+        botonCandado[i].dataset.tooltip = "Bloquear esta columna";
+      }
+    })
+  }
 }
 
 //Rellena la paleta de colores con colores aleatorios y asegura que los tonos no sean demasiado 
 function rellenarPaleta() {
-  paletaColores = [];
 
   for (let i = 0; i < Number(cantidadColumnas.value); i++) {
-    let colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
 
-    let diferenciaTono = "";
-    let diferenciaLuminosidad = "";
+    //Condicion de candado para saber si generar un color nuevo o mostrar el mismo
+    if (botonCandado[i].dataset.block === 'false') {
 
-    //Calculo primera luminosidad para poder guardar el primer valor
-    let luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
-    let luminosidad = luminosidadNueva;
+      let colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
 
-    if (i > 0) {
+      let diferenciaTono = "";
+      let diferenciaLuminosidad = "";
 
-      let intentos = 0;
+      //Calculo primera luminosidad para poder guardar el primer valor
+      let luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
+      let luminosidad = luminosidadNueva;
 
-      while ((diferenciaTono < 40 && diferenciaLuminosidad < 10) && intentos < 100) {
+      if (i > 0) {
 
-        colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
+        let intentos = 0;
 
-        const colorAnterior = paletaColores[i - 1].color;
+        while ((diferenciaTono < 40 && diferenciaLuminosidad < 10) && intentos < 100) {
 
-        //Traigo el color anterior para comparar los tonos con el nuevo
-        let tonoAnterior = Number(colorAnterior.slice(4, -1).split(",")[0]);
-        let luminosidadAnterior = Number(colorAnterior.slice(4, -2).split(",")[2]);
+          colorAleatorioHSL = `hsl(${numeroAleatorio(0, 359)}, ${numeroAleatorio(10, 90)}%, ${numeroAleatorio(10, 90)}%)`;
 
-        let tonoNuevo = Number(colorAleatorioHSL.slice(4, -1).split(",")[0]);
-        luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
+          const colorAnterior = paletaColores[i - 1].color;
 
-        //Calcula diferencia real para la comparacion de colores
-        diferenciaTono = Math.abs(tonoNuevo - tonoAnterior);
-        diferenciaLuminosidad = Math.abs(luminosidadNueva - luminosidadAnterior);
+          //Traigo el color anterior para comparar los tonos con el nuevo
+          let tonoAnterior = Number(colorAnterior.slice(4, -1).split(",")[0]);
+          let luminosidadAnterior = Number(colorAnterior.slice(4, -2).split(",")[2]);
 
-        diferenciaTono = Math.min(diferenciaTono, 360 - diferenciaTono);
+          let tonoNuevo = Number(colorAleatorioHSL.slice(4, -1).split(",")[0]);
+          luminosidadNueva = Number(colorAleatorioHSL.slice(4, -2).split(",")[2]);
 
-        intentos++;
+          //Calcula diferencia real para la comparacion de colores
+          diferenciaTono = Math.abs(tonoNuevo - tonoAnterior);
+          diferenciaLuminosidad = Math.abs(luminosidadNueva - luminosidadAnterior);
 
+          diferenciaTono = Math.min(diferenciaTono, 360 - diferenciaTono);
+
+          intentos++;
+
+        }
+        luminosidad = luminosidadNueva;
       }
-      luminosidad = luminosidadNueva;
-    }
 
-    paletaColores.push({
-      color: colorAleatorioHSL,
-      luminosidad: luminosidad
-    });
+      paletaColores[i] = {
+        color: colorAleatorioHSL,
+        luminosidad: luminosidad
+      };
+    }
   }
 }
-
 
 //Agrega el color de fondo y el texto a cada columna según la paleta generada
 function contenidoColumnas() {
@@ -154,17 +174,17 @@ function contenidoColumnas() {
 
     rellenarPaleta();
 
-    for (let i = 0; i < paletaColores.length; i++) {
+    for (let i = 0; i < Number(cantidadColumnas.value); i++) {
       columna[i].style.backgroundColor = paletaColores[i].color;
       textoColumna[i].textContent = paletaColores[i].color;
-
-      console.log(paletaColores[i].luminosidad);
 
       //Decide si el texto sera blanco o negro
       if (paletaColores[i].luminosidad <= 50) {
         textoColumna[i].style.color = 'white';
+        botonCandado[i].style.color = 'white';
       } else {
         textoColumna[i].style.color = 'black';
+        botonCandado[i].style.color = 'black';
       }
     }
   } else {
@@ -172,7 +192,7 @@ function contenidoColumnas() {
 
     coloresHex();
 
-    for (let i = 0; i < paletaColores.length; i++) {
+    for (let i = 0; i < Number(cantidadColumnas.value); i++) {
 
       columna[i].style.backgroundColor = paletaColores[i].color;
       textoColumna[i].textContent = paletaColores[i].nombre;
@@ -180,37 +200,71 @@ function contenidoColumnas() {
       //Decide si el texto sera blanco o negro
       if (paletaColores[i].luminancia < 126) {
         textoColumna[i].style.color = 'white';
+        botonCandado[i].style.color = 'white';
       } else {
         textoColumna[i].style.color = 'black';
+        botonCandado[i].style.color = 'black';
       }
     }
   }
 };
+
+//Guarda la columna entera que este bloqueada al momento
+function guardarColumnaBloqueada() {
+  columnasBloqueadas = [];
+
+  for (let i = 0; i < botonCandado.length; i++) {
+    if (botonCandado[i].dataset.block === 'true') {
+      columnasBloqueadas.push(i);
+    }
+  }
+}
+
+//Ordenas las columnas bloqueadas en la nueva selección
+function crearColumnasBloqueadas() {
+  for (let i = 0; i < columnasBloqueadas.length; i++) {
+    const numColumna = columnasBloqueadas[i];
+
+    if (numColumna < Number(cantidadColumnas.value)) {
+      botonCandado[numColumna].dataset.block = 'true';
+      botonCandado[numColumna].innerHTML = candadoCerrado;
+    }
+  }
+}
+
 // ======================================
-// 4. EVENTOS
+//  EVENTOS
 // ======================================
 
 botonGenerar.addEventListener('click', () => {
 
-
   mostrarToast("¡Paleta generada!");
   contenidoColumnas();
-
 }
 );
 
 cantidadColumnas.addEventListener('change', () => {
 
+  guardarColumnaBloqueada();
   crearColumnas(Number(cantidadColumnas.value));
+  crearColumnasBloqueadas();
   contenidoColumnas();
-
 });
 
 // ======================================
-// 5. INICIALIZACIÓN
+//  INICIALIZACIÓN
 // ======================================
 
 window.addEventListener('load', () => {
   crearColumnas(Number(cantidadColumnas.value));
   contenidoColumnas();
 });
+
+// ======================================
+//  ICONOS
+// ======================================
+
+const candadoCerrado = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+const candadoAbierto = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+
+
