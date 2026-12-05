@@ -130,12 +130,13 @@ header p {
   font-size: 1.2rem;
 }
 
-/* Mensaje toast */
-#toast {
-  position: fixed;
+/* Mensaje toast botón generar*/
+#toast-generar {
+  position:fixed;
   margin-bottom: 5rem;
-  bottom: 2rem;
-  transform: translateY(2rem);
+  right: 16rem;
+  top:4.5rem;
+  transform: translateX(-2rem);
   padding: 1rem;
   background: hsl(323, 50%, 34%);
   color: hsl(0, 13%, 82%);
@@ -148,7 +149,30 @@ header p {
     transform 0.2s ease;
 }
 
-#toast.visible {
+#toast-generar.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mensaje toast botón copiar */
+#toast-copiar {
+  position: fixed;
+  margin-bottom: 5rem;
+  bottom: 2rem;
+  transform: translateY(2rem);
+  padding: 1rem;
+  background: hsl(323, 50%, 34%);
+  color: hsl(0, 13%, 82%);
+  font-weight: 400;
+  border-radius: 0.5rem;
+  opacity:0;
+  z-index: 1000;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+#toast-copiar.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -184,7 +208,6 @@ header p {
   font-size: 1.2rem;
   font-weight: 500;
   padding: 0.5rem;
-  cursor: pointer;
   margin-bottom: 8rem;
 }
 
@@ -194,19 +217,19 @@ header p {
   cursor: pointer;
   border: 0;
   position: relative;
-  
+  margin-bottom: 1rem;
 }
 
 .boton-candado svg {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
 }
 
 .boton-candado:hover::after {
   content: attr(data-tooltip);
   position: absolute;
-  bottom: 130%;
-  left: 50%;
+  bottom: 2.5rem;
+  left: 1.1rem;
   transform: translateX(-50%);
   background-color: #222;
   color: white;
@@ -215,6 +238,34 @@ header p {
   font-size: 12px;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.icono-guardar {
+  padding: 0s;
+  background-color: transparent;
+  cursor: pointer;
+  border: 0;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.icono-guardar svg {
+  width: 29px;
+  height: 29px;
+}
+
+.icono-guardar:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 5.3rem;
+  left: 1.1rem;
+  transform: translateX(-50%);
+  background-color: #222;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 /* ========================================================================

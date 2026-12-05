@@ -1,16 +1,17 @@
 // ======================================
 //  SELECCIÓN DE ELEMENTOS HTML
 // ======================================
-let tiempo = null;
 let paletaColores = [];
 let columnasBloqueadas = [];
 const botonGenerar = document.getElementById('boton-generar');
-const toast = document.getElementById('toast');
+const toastGenerar = document.getElementById('toast-generar');
+const toastCopiar = document.getElementById('toast-copiar');
 const tamanoColumna = document.getElementById('tamano-columnas');
 const cantidadColumnas = document.getElementById('cantidad');
 const formatoColor = document.getElementById('formato');
 const columna = document.getElementsByClassName('columna');
 const botonCandado = document.getElementsByClassName('boton-candado');
+const botonCopiar = document.getElementsByClassName('icono-guardar');
 
 // ======================================
 //  FUNCIONES AUXILIARES
@@ -19,7 +20,7 @@ const botonCandado = document.getElementsByClassName('boton-candado');
 // Genera un número aleatorio entre un rango de valores
 function numeroAleatorio(min, max) {
   const numeroRandom = Math.random();
-
+  
   return Math.floor(numeroRandom * (max - min + 1)) + min;
 }
 
@@ -39,12 +40,12 @@ function cambioColorHexRgb(color) {
 
 // Genera un color HEX aleatorio
 function coloresHex() {
-
+  
   const caracteres = "0123456789ABCDEF";
 
   for (let i = 0; i < Number(cantidadColumnas.value); i++) {
     let colorHex = "#";
-
+    
     if (botonCandado[i].dataset.block === 'false') {
       for (let i = 0; i < 6; i++) {
         let numRandom = numeroAleatorio(0, caracteres.length - 1);
@@ -60,17 +61,18 @@ function coloresHex() {
 };
 
 // Muestra toast en la pantalla
-function mostrarToast(mensaje) {
-
-  toast.textContent = mensaje;
-  toast.classList.remove("visible")
-  toast.classList.add("visible");
+function mostrarToast(elemento, mensaje) {
+  let tiempo = null;
+  
+  elemento.textContent = mensaje;
+  elemento.classList.remove("visible")
+  elemento.classList.add("visible");
 
   clearTimeout(tiempo)
 
   tiempo = setTimeout(() => {
-    toast.classList.remove("visible");
-  }, 2000);
+    elemento.classList.remove("visible");
+  }, 1000);
 }
 
 // Crea columnas según la cantidad seleccionada por el usuario
@@ -90,27 +92,37 @@ function crearColumnas(tamano) {
     const candado = document.createElement('button');
     candado.classList.add('boton-candado');
     candado.dataset.block = 'false';
-    candado.dataset.tooltip = "Bloquear esta columna";
+    candado.dataset.tooltip = "Bloquear este color";
+
+    const copiar = document.createElement('button');
+    copiar.classList.add('icono-guardar');
+    copiar.dataset.tooltip = "Copiar color";
 
     columna.appendChild(textoColumna);
     columna.appendChild(candado);
+    columna.appendChild(copiar);
 
     //Agrega los candados al crear las columnas
+    botonCopiar[i].innerHTML = iconoGuardar;
     botonCandado[i].innerHTML = candadoAbierto;
 
     botonCandado[i].addEventListener('click', () => {
       if (botonCandado[i].dataset.block === 'false') {
         botonCandado[i].innerHTML = candadoCerrado;
         botonCandado[i].dataset.block = 'true';
-        botonCandado[i].dataset.tooltip = "Desbloquear esta columna";
+        botonCandado[i].dataset.tooltip = "Desbloquear este color";
       } else {
         botonCandado[i].innerHTML = candadoAbierto;
         botonCandado[i].dataset.block = 'false';
-        botonCandado[i].dataset.tooltip = "Bloquear esta columna";
+        botonCandado[i].dataset.tooltip = "Bloquear este color";
       }
     })
+    botonCopiar[i].addEventListener('click', () =>{
+      mostrarToast(toastCopiar, "Color " + paletaColores[i].color + " copiado!");
+    })
+};
   }
-}
+
 
 //Rellena la paleta de colores con colores aleatorios y asegura que los tonos no sean demasiado 
 function rellenarPaleta() {
@@ -182,9 +194,11 @@ function contenidoColumnas() {
       if (paletaColores[i].luminosidad <= 50) {
         textoColumna[i].style.color = 'white';
         botonCandado[i].style.color = 'white';
+        botonCopiar[i].style.color = 'white';
       } else {
         textoColumna[i].style.color = 'black';
         botonCandado[i].style.color = 'black';
+        botonCopiar[i].style.color = 'black';
       }
     }
   } else {
@@ -201,9 +215,11 @@ function contenidoColumnas() {
       if (paletaColores[i].luminancia < 126) {
         textoColumna[i].style.color = 'white';
         botonCandado[i].style.color = 'white';
+        botonCopiar[i].style.color = 'white';
       } else {
         textoColumna[i].style.color = 'black';
         botonCandado[i].style.color = 'black';
+        botonCopiar[i].style.color = 'black';
       }
     }
   }
@@ -236,9 +252,8 @@ function crearColumnasBloqueadas() {
 //  EVENTOS
 // ======================================
 
-botonGenerar.addEventListener('click', () => {
-
-  mostrarToast("¡Paleta generada!");
+botonGenerar.addEventListener('click', () => { 
+  mostrarToast(toastGenerar, "¡Paleta generada!");
   contenidoColumnas();
 }
 );
@@ -266,5 +281,5 @@ window.addEventListener('load', () => {
 
 const candadoCerrado = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 const candadoAbierto = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
-
+const iconoGuardar = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
