@@ -295,7 +295,7 @@ function mostrarPaleta(paleta, indice) {
   });
 }
 
-//Al realizar el evento hacemos una copia en localStorage
+//Al realizar el evento hace una copia en localStorage
 botonGuardar.addEventListener('click', () => {
 
   const toastGuardar = document.getElementById('toast-guardar');
