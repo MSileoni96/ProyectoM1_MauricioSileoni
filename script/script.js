@@ -2,16 +2,17 @@
 //  SELECCIÓN DE ELEMENTOS HTML
 // ======================================
 let paletaColores = [];
+let paletasGuardadas = [];
 let columnasBloqueadas = [];
 const botonGenerar = document.getElementById('boton-generar');
-const toastGenerar = document.getElementById('toast-generar');
-const toastCopiar = document.getElementById('toast-copiar');
 const tamanoColumna = document.getElementById('tamano-columnas');
 const cantidadColumnas = document.getElementById('cantidad');
 const formatoColor = document.getElementById('formato');
 const columna = document.getElementsByClassName('columna');
 const botonCandado = document.getElementsByClassName('boton-candado');
-const botonCopiar = document.getElementsByClassName('icono-guardar');
+const botonCopiar = document.getElementsByClassName('icono-copiar');
+const botonGuardar = document.getElementById('boton-guardar');
+const textoColumna = document.getElementsByClassName('texto-columna');
 
 // ======================================
 //  FUNCIONES AUXILIARES
@@ -20,7 +21,7 @@ const botonCopiar = document.getElementsByClassName('icono-guardar');
 // Genera un número aleatorio entre un rango de valores
 function numeroAleatorio(min, max) {
   const numeroRandom = Math.random();
-  
+
   return Math.floor(numeroRandom * (max - min + 1)) + min;
 }
 
@@ -40,12 +41,12 @@ function cambioColorHexRgb(color) {
 
 // Genera un color HEX aleatorio
 function coloresHex() {
-  
+
   const caracteres = "0123456789ABCDEF";
 
   for (let i = 0; i < Number(cantidadColumnas.value); i++) {
     let colorHex = "#";
-    
+
     if (botonCandado[i].dataset.block === 'false') {
       for (let i = 0; i < 6; i++) {
         let numRandom = numeroAleatorio(0, caracteres.length - 1);
@@ -54,7 +55,8 @@ function coloresHex() {
       paletaColores[i] = {
         color: colorHex,
         nombre: colorHex,
-        luminancia: cambioColorHexRgb(colorHex)
+        luminancia: cambioColorHexRgb(colorHex),
+        formato: "hex"
       };
     }
   }
@@ -63,7 +65,7 @@ function coloresHex() {
 // Muestra toast en la pantalla
 function mostrarToast(elemento, mensaje) {
   let tiempo = null;
-  
+
   elemento.textContent = mensaje;
   elemento.classList.remove("visible")
   elemento.classList.add("visible");
@@ -93,9 +95,10 @@ function crearColumnas(tamano) {
     candado.classList.add('boton-candado');
     candado.dataset.block = 'false';
     candado.dataset.tooltip = "Bloquear este color";
+    candado.setAttribute('aria-pressed', 'false');
 
     const copiar = document.createElement('button');
-    copiar.classList.add('icono-guardar');
+    copiar.classList.add('icono-copiar');
     copiar.dataset.tooltip = "Copiar color";
 
     columna.appendChild(textoColumna);
@@ -103,26 +106,28 @@ function crearColumnas(tamano) {
     columna.appendChild(copiar);
 
     //Agrega los candados al crear las columnas
-    botonCopiar[i].innerHTML = iconoGuardar;
+    botonCopiar[i].innerHTML = iconoCopiar;
     botonCandado[i].innerHTML = candadoAbierto;
 
     botonCandado[i].addEventListener('click', () => {
       if (botonCandado[i].dataset.block === 'false') {
         botonCandado[i].innerHTML = candadoCerrado;
         botonCandado[i].dataset.block = 'true';
+        botonCandado[i].setAttribute('aria-pressed', 'true');
         botonCandado[i].dataset.tooltip = "Desbloquear este color";
       } else {
         botonCandado[i].innerHTML = candadoAbierto;
         botonCandado[i].dataset.block = 'false';
+        botonCandado[i].setAttribute('aria-pressed', 'false');
         botonCandado[i].dataset.tooltip = "Bloquear este color";
       }
     })
-    botonCopiar[i].addEventListener('click', () =>{
+    botonCopiar[i].addEventListener('click', () => {
+      const toastCopiar = document.getElementById('toast-copiar');
       mostrarToast(toastCopiar, "Color " + paletaColores[i].color + " copiado!");
     })
-};
-  }
-
+  };
+}
 
 //Rellena la paleta de colores con colores aleatorios y asegura que los tonos no sean demasiado 
 function rellenarPaleta() {
@@ -172,7 +177,8 @@ function rellenarPaleta() {
 
       paletaColores[i] = {
         color: colorAleatorioHSL,
-        luminosidad: luminosidad
+        luminosidad: luminosidad,
+        formato: "hsl"
       };
     }
   }
@@ -182,7 +188,6 @@ function rellenarPaleta() {
 function contenidoColumnas() {
 
   if (formatoColor.value === "hsl") {
-    const textoColumna = document.getElementsByClassName('texto-columna');
 
     rellenarPaleta();
 
@@ -202,7 +207,6 @@ function contenidoColumnas() {
       }
     }
   } else {
-    const textoColumna = document.getElementsByClassName('texto-columna');
 
     coloresHex();
 
@@ -243,16 +247,141 @@ function crearColumnasBloqueadas() {
 
     if (numColumna < Number(cantidadColumnas.value)) {
       botonCandado[numColumna].dataset.block = 'true';
+      botonCandado[numColumna].setAttribute('aria-pressed', 'true');
       botonCandado[numColumna].innerHTML = candadoCerrado;
     }
   }
 }
 
+//Crea la columna con el color guardado y llama a funciones de carga y eliminacion
+function mostrarPaleta(paleta, indice) {
+  const contenedor = document.getElementById('contenedor');
+  const franja = document.createElement('div');
+
+  const cargarColor = document.createElement('button');
+  cargarColor.type = 'button';
+  cargarColor.textContent = "Cargar";
+  cargarColor.id = 'boton-cargar';
+  cargarColor.classList.add('botonesGuardados');
+
+  const eliminarColor = document.createElement('button');
+  eliminarColor.type = 'button';
+  eliminarColor.textContent = "Eliminar";
+  eliminarColor.id = 'boton-eliminar';
+  eliminarColor.classList.add('botonesGuardados');
+
+  franja.classList.add('paleta');
+
+
+  //Recorre la paleta y le carga los colores uno por uno
+  for (let i = 0; i < paleta.length; i++) {
+
+    const bloqueColor = document.createElement('div');
+    bloqueColor.style.backgroundColor = paleta[i].color;
+    bloqueColor.classList.add('color-guardado');
+    franja.appendChild(bloqueColor);
+  }
+  franja.appendChild(cargarColor);
+  franja.appendChild(eliminarColor);
+  contenedor.appendChild(franja);
+
+  cargarColor.addEventListener('click', () => {
+    cargarPaleta(indice);
+
+  });
+
+  eliminarColor.addEventListener('click', () => {
+    eliminarPaleta(indice);
+  });
+}
+
+//Al realizar el evento hacemos una copia en localStorage
+botonGuardar.addEventListener('click', () => {
+
+  const toastGuardar = document.getElementById('toast-guardar');
+  mostrarToast(toastGuardar, "Paleta guardada!");
+
+  paletasGuardadas = [];
+
+  let cargarPaleta = JSON.parse(localStorage.getItem("paletasGuardadas"));
+
+  if (cargarPaleta !== null) {
+
+    paletasGuardadas = cargarPaleta;
+  }
+  //Guarda solo la cantidad de colores seleccionados
+  paletasGuardadas.push(paletaColores.slice(0, Number(cantidadColumnas.value)));
+
+  localStorage.setItem("paletasGuardadas", JSON.stringify(paletasGuardadas));
+
+  mostrarPaleta(paletasGuardadas[paletasGuardadas.length - 1], paletasGuardadas.length - 1);
+});
+
+//Recupera las paletas guardadas y elimina la correspondiente
+function eliminarPaleta(indice) {
+  paletasGuardadas = JSON.parse(localStorage.getItem("paletasGuardadas"));
+
+  paletasGuardadas.splice(indice, 1);
+
+  localStorage.setItem("paletasGuardadas", JSON.stringify(paletasGuardadas));
+
+  const contenedor = document.getElementById('contenedor');
+  contenedor.innerHTML = "";
+
+  for (let i = 0; i < paletasGuardadas.length; i++) {
+    mostrarPaleta(paletasGuardadas[i], i);
+  }
+}
+//Recupera las paletas guardadas y carga en pantalla la correspondiente
+function cargarPaleta(indice) {
+
+  let paletaCambiada = [];
+  paletasGuardadas = JSON.parse(localStorage.getItem("paletasGuardadas"));
+
+  paletaCambiada = paletasGuardadas[indice];
+
+  cantidadColumnas.value = paletaCambiada.length;
+  formatoColor.value = paletaCambiada[0].formato;
+
+  crearColumnas(Number(cantidadColumnas.value));
+
+  for (let i = 0; i < (Number(cantidadColumnas.value)); i++) {
+    columna[i].style.backgroundColor = paletaCambiada[i].color;
+    textoColumna[i].textContent = paletaCambiada[i].color;
+
+    if (formatoColor.value === 'hsl') {
+
+
+      if (paletaCambiada[i].luminosidad <= 50) {
+        textoColumna[i].style.color = 'white';
+        botonCandado[i].style.color = 'white';
+        botonCopiar[i].style.color = 'white';
+      } else {
+        textoColumna[i].style.color = 'black';
+        botonCandado[i].style.color = 'black';
+        botonCopiar[i].style.color = 'black';
+      }
+    } else {
+      if (paletaCambiada[i].luminancia < 126) {
+        textoColumna[i].style.color = 'white';
+        botonCandado[i].style.color = 'white';
+        botonCopiar[i].style.color = 'white';
+      } else {
+        textoColumna[i].style.color = 'black';
+        botonCandado[i].style.color = 'black';
+        botonCopiar[i].style.color = 'black';
+      }
+
+    }
+  }
+  paletaColores = paletaCambiada;
+}
 // ======================================
 //  EVENTOS
 // ======================================
 
-botonGenerar.addEventListener('click', () => { 
+botonGenerar.addEventListener('click', () => {
+  const toastGenerar = document.getElementById('toast-generar');
   mostrarToast(toastGenerar, "¡Paleta generada!");
   contenidoColumnas();
 }
@@ -266,13 +395,22 @@ cantidadColumnas.addEventListener('change', () => {
   contenidoColumnas();
 });
 
+
 // ======================================
 //  INICIALIZACIÓN
 // ======================================
 
 window.addEventListener('load', () => {
+
   crearColumnas(Number(cantidadColumnas.value));
   contenidoColumnas();
+
+  paletasGuardadas = JSON.parse(localStorage.getItem("paletasGuardadas")) || [];
+
+  for (let i = 0; i < paletasGuardadas.length; i++) {
+    mostrarPaleta(paletasGuardadas[i], i);
+  }
+
 });
 
 // ======================================
@@ -280,6 +418,13 @@ window.addEventListener('load', () => {
 // ======================================
 
 const candadoCerrado = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
 const candadoAbierto = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open preview-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
-const iconoGuardar = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+
+const iconoCopiar = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+
+
+
+
+
 
