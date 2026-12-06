@@ -5,13 +5,13 @@
   <!-- ====================================== -->
   <!-- 1. CONFIGURACIÓN DE LA PÁGINA -->
   <!-- ====================================== -->
-
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
-
+  
   <link rel="stylesheet" href="css/styles.css">
 
   <title>Colorfly Studio</title>
@@ -22,10 +22,10 @@
   <!-- ====================================== -->
   <!-- 2. ENCABEZADO Y LOGO -->
   <!-- ====================================== -->
-
+  
   <header>
     <div class="logo-titulo">
-      <img src="img/paleta_fondo_transparente.png" alt="Logo de Colorfly Studio" width="25">
+      <img src="/img/paleta_fondo_transparente.png" alt="Logo de Colorfly Studio" width="25">
       <h1>Colorfly Studio</h1>
     </div>
 
@@ -40,13 +40,14 @@
   <main class="contenedor">
     
     <section class="generacion">
-
+      
       <h2>Haz clic para generar tu nueva paleta</h2>
-
+      
       <div class="contenedor-boton">
         <button id="boton-generar" class="boton">GENERAR</button>
       </div>
-
+      <button id= "boton-guardar" class = "boton">Guardar paleta</button>
+      
       <label for="cantidad" class="tamano"></label>
       <p class="eleccion">Elige el tamaño</p>
       <select id="cantidad">
@@ -54,14 +55,15 @@
         <option value="8">8</option>
         <option value="9">9</option>
       </select>
-
+      
       <label for="formato" class="tamano"></label>
       <p class="eleccion">Elige el formato</p>
       <select id="formato">
         <option value="hsl">HSL</option>
         <option value="hex">HEX</option>
       </select>
-
+      
+      <div id ="toast-guardar"></div>
       <div id="toast-generar"></div>
       <div id="toast-copiar"></div>
     </section>
@@ -78,6 +80,11 @@
 
       </div>
 
+    </section>
+
+    <section class = "contenedor-paletas">
+      <h3>Paletas guardadas</h3>
+      <div  id="contenedor"></div> 
     </section>
 
   </main>
