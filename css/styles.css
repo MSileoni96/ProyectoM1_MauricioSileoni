@@ -12,16 +12,18 @@
                          HTML Y BODY
 ======================================================================== */
 
+
 /* Define la estructura vertical general de la página mediante Flexbox */
 body {
   font-family: "Agrave Pro", cursive, sans-serif;
   font-style: normal;
   font-size: 1rem;
   line-height: 1.5rem;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--color-fondo);
+  overflow-y: auto;
+
 }
 
 /* ========================================================================                         VARIABLES
@@ -45,12 +47,6 @@ body {
                          MAIN Y HEADER
 ======================================================================== */
 
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-fondo);
-}
 
 /* Estructura y presentación del encabezado */
 header {
@@ -130,12 +126,16 @@ header p {
   font-size: 1.2rem;
 }
 
+/* ========================================================================
+                         TOAST
+======================================================================== */
+
 /* Mensaje toast botón generar*/
 #toast-generar {
-  position:fixed;
+  position: fixed;
   margin-bottom: 5rem;
-  right: 16rem;
-  top:4.5rem;
+  right: 10rem;
+  top: 4.5rem;
   transform: translateX(-2rem);
   padding: 1rem;
   background: hsl(323, 50%, 34%);
@@ -157,7 +157,7 @@ header p {
 /* Mensaje toast botón copiar */
 #toast-copiar {
   position: fixed;
-  margin-bottom: 5rem;
+  margin-bottom: 18rem;
   bottom: 2rem;
   transform: translateY(2rem);
   padding: 1rem;
@@ -165,7 +165,7 @@ header p {
   color: hsl(0, 13%, 82%);
   font-weight: 400;
   border-radius: 0.5rem;
-  opacity:0;
+  opacity: 0;
   z-index: 1000;
   transition:
     opacity 0.2s ease,
@@ -177,18 +177,41 @@ header p {
   transform: translateY(0);
 }
 
+#toast-guardar {
+  position: fixed;
+  margin-bottom: 5rem;
+  right: 10rem;
+  top: 4.5rem;
+  transform: translateX(-2rem);
+  padding: 1rem;
+  background: hsl(323, 50%, 34%);
+  color: hsl(0, 13%, 82%);
+  font-weight: 400;
+  border-radius: 0.5rem;
+  opacity: 0;
+  z-index: 1000;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+#toast-guardar.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 /* ========================================================================
                          MAIN SECTION COLUMNAS
 ======================================================================== */
 .section-column {
   display: flex;
-  flex: 1;
+
 }
 
 /* Distribuye las columnas de colores dentro del contenedor */
 .columnas {
   display: flex;
-  min-height: 100px;
+  min-height: 70vh;
   flex: 1;
   gap: 0.5rem;
 }
@@ -199,6 +222,7 @@ header p {
   flex-direction: column;
   align-items: center;
   justify-content: end;
+  transition: 1s;
 }
 
 .texto-columna {
@@ -240,7 +264,7 @@ header p {
   pointer-events: none;
 }
 
-.icono-guardar {
+.icono-copiar {
   padding: 0s;
   background-color: transparent;
   cursor: pointer;
@@ -249,12 +273,12 @@ header p {
   margin-bottom: 1rem;
 }
 
-.icono-guardar svg {
+.icono-copiar svg {
   width: 29px;
   height: 29px;
 }
 
-.icono-guardar:hover::after {
+.icono-copiar:hover::after {
   content: attr(data-tooltip);
   position: absolute;
   bottom: 5.3rem;
@@ -269,16 +293,86 @@ header p {
 }
 
 /* ========================================================================
+CONTENEDOR PALETAS GUARDADAS
+======================================================================== */
+
+.contenedor-paletas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 9.5rem;
+  border: 1px solid black;
+}
+
+.contenedor-paletas h3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: 2px underline;
+  font-size: 1.5rem;
+  color: rgb(49, 47, 70);
+}
+
+.paleta {
+  display: flex;
+  margin-right: 10%;
+  height: 3rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid;
+  margin-left: 10%;
+  background-color: var(--color-boton);
+}
+
+
+#contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+.paleta button {
+  display: flex;
+  font-family: "Agrave Pro", cursive, sans-serif;
+  border-radius: 8px;
+  height: 2.9rem;
+  border: 1.5px solid black;
+  font-size: 1rem;
+  align-items: center;
+  color: var(--color-boton-texto);
+  background-color: var(--color-boton);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.paleta button:hover {
+ background-color:  hsl(245, 50%, 63%);
+}
+
+.paleta button:first-of-type {
+  margin-left: auto;
+}
+
+.color-guardado {
+  flex: 1;
+}
+
+/* ========================================================================
                          FOOTER
 ======================================================================== */
 
 footer {
+  display: flex;
   font-size: 0.8rem;
   background-color: var(--color-footer);
   color: var(--color-texto);
   padding: 0.5rem;
-  text-align: center;
   font-weight: bold;
+  justify-content: center;
+
 }
 
 /* ========================================================================
