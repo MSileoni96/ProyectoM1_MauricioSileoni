@@ -32,7 +32,7 @@ El proyecto fue desarrollado para poner en práctica los conocimientos de HTML, 
 ## Funcionalidades
 
 - Generación de paletas de colores aleatorias.
-- Selección del tamaño de la paleta: 6, 8 o 9 colores.
+- Selección del tamaño de la paleta.
 - Generación de colores en formato HSL o HEX.
 - Visualización del código de cada color.
 - Bloqueo de colores para conservarlos al generar una nueva paleta.
@@ -189,7 +189,7 @@ Se empleó principalmente para:
 
 La implementación y comprensión de las funcionalidades se trabajaron de manera progresiva, utilizando la IA como apoyo para aprender y no solamente para obtener código.
 
-Puedes consultarlo aquí [Uso-IA](Gemini/Uso-IA.md)
+Puedes consultarlo aquí: [Uso-IA](Gemini/Uso-IA.md)
 
 [Volver al índice](#índice)
 

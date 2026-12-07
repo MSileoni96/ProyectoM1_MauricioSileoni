@@ -374,21 +374,20 @@ footer {
   justify-content: center;
 }
 
-
 footer h3 {
-    margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-
 .footer-enlaces {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-left: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-left: 1rem;
 }
 
 .footer-enlaces a {
-    text-decoration: underline;
+  text-decoration: underline;
+  color: hsl(214, 86%, 25%);
 }
 
 /* ========================================================================
