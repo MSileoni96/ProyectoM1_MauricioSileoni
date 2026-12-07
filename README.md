@@ -197,7 +197,7 @@ Puedes consultarlo aquí [Uso-IA](Gemini/Uso-IA.md)
 
 **Mauricio Sileoni**
 
-[GitHub](https://github.com/MSileoni96/ProyectoM1_MauricioSileoni/tree/main)
+[GitHub](https://github.com/MSileoni96/ProyectoM1_MauricioSileoni)
 
 [Correo electrónico](mailto:mauriisileoni@gmail.com)
 
