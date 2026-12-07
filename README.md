@@ -5,14 +5,17 @@
 Aplicación web estática e interactiva para generar paletas de colores y conservar las paletas creadas en un historial local.
 
  **Demo:** https://msileoni96.github.io/ProyectoM1_MauricioSileoni/
-
+ 
+ **Flujo de la app (GIF):** [Ver demostración](Colorfly-Studio-live.gif)
 ##  Índice
 
 - [Descripción](#descripción)
 - [Funcionalidades](#funcionalidades)
 - [Tecnologías](#tecnologías)
+- [Estructura del proyecto](#estructura-del-proyecto)
 - [Cómo utilizarlo](#cómo-utilizarlo)
 - [Despliegue](#despliegue)
+- [Cómo ejecutar Colorfly Studio localmente](#cómo-ejecutar-colorfly-studio-localmente)
 - [Decisiones técnicas](#decisiones-técnicas)
 - [Uso de IA](#uso-de-ia)
 - [Autor](#autor)
@@ -53,6 +56,32 @@ El proyecto fue desarrollado para poner en práctica los conocimientos de HTML, 
 
 [Volver al índice](#índice)
 
+## Estructura del proyecto
+```
+ProyectoM1_MauricioSileoni/
+│
+├── index.html                            → estructura de la aplicación.
+│
+├── css/
+│   └── styles.css                        → estilos y diseño visual.
+│
+├── script/
+│   └── script.js                         → lógica e interactividad de la aplicación.
+│
+├── Gemini/
+│   ├── Prompts/
+│   ├── Respuestas/
+│   └── Uso-IA.md                         → documentación sobre el uso de inteligencia artificial.
+│
+├── img/
+│   └── paleta_fondo_transparente.png     → imágenes utilizadas en el proyecto.
+│
+├── Colorfly Studio live.gif              → demostración del funcionamiento de la aplicación.
+│
+└── README.md                             → documentación e información general del proyecto.
+```
+[Volver al índice](#índice)
+
 ## Cómo utilizarlo
 
 1. **Generar una paleta:** presionar el botón «Generar» para crear una nueva combinación de colores.
@@ -80,6 +109,22 @@ Para realizar el despliegue:
 5. Guardar los cambios.
 
 Una vez completado el proceso, GitHub Pages proporcionará una dirección pública para acceder a la aplicación.
+
+[Volver al índice](#índice)
+
+## Cómo ejecutar Colorfly Studio localmente
+
+1. Clonar el repositorio:
+
+   ```
+   git clone https://github.com/MSileoni96/ProyectoM1_MauricioSIleoni
+   ```
+
+2. Abrir la carpeta del proyecto en Visual Studio Code.
+
+3. Ejecutar el archivo `index.html` directamente en el navegador o utilizar la extensión **Live Server** de VS Code para visualizar la aplicación.
+
+No requiere instalación de dependencias ni configuración adicional.
 
 [Volver al índice](#índice)
 
@@ -144,7 +189,7 @@ Se empleó principalmente para:
 
 La implementación y comprensión de las funcionalidades se trabajaron de manera progresiva, utilizando la IA como apoyo para aprender y no solamente para obtener código.
 
-Puedes consultarlo aquí [Uso-IA](Uso-IA.md)
+Puedes consultarlo aquí [Uso-IA](Gemini/Uso-IA.md)
 
 [Volver al índice](#índice)
 
