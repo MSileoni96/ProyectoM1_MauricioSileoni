@@ -18,6 +18,7 @@ Aplicación web estática e interactiva para generar paletas de colores y conser
 - [Cómo ejecutar Colorfly Studio localmente](#cómo-ejecutar-colorfly-studio-localmente)
 - [Decisiones técnicas](#decisiones-técnicas)
 - [Uso de IA](#uso-de-ia)
+- [Mejoras futuras](#mejoras-futuras)
 - [Autor](#autor)
 
 
@@ -190,6 +191,20 @@ Se empleó principalmente para:
 La implementación y comprensión de las funcionalidades se trabajaron de manera progresiva, utilizando la IA como apoyo para aprender y no solamente para obtener código.
 
 Puedes consultarlo aquí: [Uso-IA](Gemini/Uso-IA.md)
+
+[Volver al índice](#índice)
+
+# Mejoras futuras:
+
+Ampliar la cantidad de colores generados, iniciando en 2 y terminando en 10. 
+
+Generar paletas por tonos, tener opciones como "Tono oscuro", "Tono claro", "Tonos brillosos". Donde el usuario pueda elegir generar una paleta con base en las preferencias que busca, y no solamente random.
+
+Arreglar el bug que, al bloquear una columna en la posición 7, 8 o 9 y luego seleccionar el tamaño 6 esos colores desaparecen.
+
+Arreglar el bug que al bloquear una columna y seleccionar un nuevo formato desaparece la información.
+
+Agregar botón para compartir la paleta directamente a diferentes redes sociales o contactos.
 
 [Volver al índice](#índice)
 

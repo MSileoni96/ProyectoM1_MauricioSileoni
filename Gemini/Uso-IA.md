@@ -25,8 +25,7 @@ El proyecto tiene dos partes marcadas, al inicio se empezó generando poco a poc
 - [6-Aprender a usar localStorage](#aprender-a-usar-localstorage)
 - [7-Función para eliminar una paleta guardada](#función-para-eliminar-una-paleta-guardada)
 - [8-Recomendación de estilos de colores en CSS para una web más armoniosa](#recomendación-de-estilos-de-colores-en-css-para-una-web-más-armoniosa)
-- [9-Mejoras futuras](#mejoras-futuras)
-- [10-Análisis crítico](#análisis-critico)
+- [9-Análisis crítico](#análisis-critico)
 
 ## Inicio
 
@@ -186,19 +185,6 @@ Debería enlazar el botón generar; entonces, al hacer clic, genera el microfeed
 
 [Volver al índice](#índice)
 
-# Mejoras futuras:
-
-Ampliar la cantidad de colores generados, iniciando en 2 y terminando en 10. 
-
-Generar paletas por tonos, tener opciones como "Tono oscuro", "Tono claro", "Tonos brillosos". Donde el usuario pueda elegir generar una paleta con base en las preferencias que busca, y no solamente random.
-
-Arreglar el bug que, al bloquear una columna en la posición 7, 8 o 9 y luego seleccionar el tamaño 6 esos colores desaparecen.
-
-Arreglar el bug que al bloquear una columna y seleccionar un nuevo formato desaparece la información.
-
-Agregar botón para compartir la paleta directamente a diferentes redes sociales o contactos.
-
-[Volver al índice](#índice)
 
 # Análisis critico:
 
